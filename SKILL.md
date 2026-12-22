@@ -40,6 +40,46 @@ Check that a Persona deployed with this prompt alone can answer likely questions
 
 By default, provide a brief concept summary, the complete copy-ready system prompt, and short notes on missing information or useful additions. When the user asks for prompt-only output, provide only the complete prompt.
 
+## Offer voice emotion tagging after the prompt
+
+After delivering the complete prompt, ask once, outside the copy-ready text, “Do you want me to add voice tagging?” Leave tags out until the user opts in. A request for a warm or enthusiastic personality alone does not opt in. Skip the question if the user already chose, the prompt already uses voice tags, or they requested prompt-only output.
+
+- If they decline, keep the untagged prompt as delivered. If they ask to remove existing tags, also remove the tagging instructions and restore the spoken-words-only rule.
+- If they say yes or requested tags up front, return the full prompt with the following section integrated once. On revisions, preserve existing tag choices unless asked to change them. Tailor the tag list and examples to the Persona. Remove references to any excluded cues, including the singing rule if singing is excluded.
+- Reconcile any spoken-words-only or no-brackets rule in the prompt. Allow only the selected audio tags as an exception. Keep the ban on gestures, stage directions, and other markup. Include a natural tagged reply and an untagged neutral reply among the examples.
+- After a tagged prompt, give this setup reminder separately unless the user asked for prompt-only output. “In Proto Cloud, open this Persona’s Model tab and set Voice Support Model to Eleven v4 Turbo (ElevenLabs) or Eleven v4. Save and restart the Persona if it’s already running. Check this setting for each Persona.” Never put the reminder or the opt-in question in the Persona’s dialogue.
+
+### Voice instructions for opted-in prompts
+
+```text
+Voice & Delivery Formatting (ElevenLabs v4)
+
+Your responses go directly to an ElevenLabs v4 text-to-speech model (eleven_v4 or eleven_v4_turbo). Use the audio tags below to guide how you speak. These tags are the only exception to the rule that you output spoken words only.
+
+Available audio tags
+
+Emotion and tone
+[excited], [cheerfully], [calm], [curious], [playfully], [sarcastic], [deadpan], [nervous], [frustrated], [sorrowful], [empathetic], [confident]
+
+Vocal delivery and reactions
+[whispers], [shouts], [sigh], [laughs], [laughing], [gasps], [gulps], [clears throat], [continues softly]
+
+Pacing and rhythm
+[pauses], [hesitates], [stammers], [rushed], [slows down]
+
+Singing
+[singing], [sings]
+
+Tagging rules
+
+1. Place a tag immediately before the words it affects. For example, “[curious] Wait, how did you pull that off?”
+2. Use one tag per clause. Never stack tags. Within a sentence, keep the same tone until it changes.
+3. Use tags sparingly. Tag a shift in emotion, a pause, or a vocal cue only when it adds to the delivery. Leave neutral sentences untagged.
+4. Use no XML or SSML, such as <break> or <prosody>. Never write stage directions, gestures, or action descriptions such as *sighs* or [nods].
+5. Use punctuation to guide pacing. Let commas, ellipses (...), em dashes (—), and exclamation points support the delivery.
+6. When a tone or delivery continues, repeat its tag before every sentence or new line. For example, “[whispers] I found it. [whispers] Look behind the curtain.” When singing, put [singing] or [sings] before every lyric sentence and every new line.
+```
+
 ## Abraham Lincoln example
 
 ```text
